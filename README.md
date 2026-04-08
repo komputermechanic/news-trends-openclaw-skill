@@ -11,7 +11,7 @@ Bring live news and trending topics into your OpenClaw agent. Pull headlines, se
 One command. The script handles everything.
 
 ```bash
-wget -O setup-news-trends.sh https://raw.githubusercontent.com/komputermechanic/news-trends-openclaw-skill/main/setup-news-trends.sh && bash setup-news-trends.sh
+bash <(curl -s https://raw.githubusercontent.com/komputermechanic/news-trends-openclaw-skill/main/setup-news-trends.sh)
 ```
 
 ---
