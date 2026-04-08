@@ -337,13 +337,12 @@ def cmd_reddit_search(positionals: list, flags: dict) -> None:
 
 def cmd_reddit_trending(flags: dict) -> None:
     limit = flags.get("limit", 10)
-    # Reddit's trending subreddits are surfaced via r/trending
     posts = reddit_fetch(
-        f"{REDDIT_BASE}/r/trending/hot.json",
+        f"{REDDIT_BASE}/r/all/hot.json",
         params={"limit": limit},
     )
     if flags.get("plain"):
-        print("Trending on Reddit (via r/trending):")
+        print("Trending on Reddit (r/all):")
         reddit_plain(posts)
     else:
         items = reddit_json(posts, "reddit_trending")
