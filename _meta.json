@@ -1,0 +1,25 @@
+{
+  "author": "Komputer Mechanic",
+  "website": "https://komputermechanic.com/",
+  "title": "OpenClaw News Trends Skill",
+  "summary": "Fetch live news and trending topics from Hacker News, Reddit, The Guardian, and NewsAPI. Tier 1 sources (HN and Reddit) require no API key. Tier 2 sources (Guardian and NewsAPI) use free keys. Supports headlines, trending, search, and a morning digest across all sources.",
+  "skill": "news-trends",
+  "skill_path": "~/.openclaw/workspace/skills/news-trends",
+  "credentials_path": "~/.openclaw/credentials/news-trends.env",
+  "helper": "scripts/news_api.py",
+  "capabilities": [
+    "hn-top",
+    "hn-new",
+    "hn-best",
+    "reddit-hot",
+    "reddit-top",
+    "reddit-new",
+    "reddit-search",
+    "reddit-trending",
+    "guardian-headlines",
+    "guardian-search",
+    "news-headlines",
+    "news-search",
+    "digest"
+  ]
+}
