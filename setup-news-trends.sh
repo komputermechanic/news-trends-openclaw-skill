@@ -107,20 +107,23 @@ check_python_deps() {
   echo ""
 }
 
+GH_TOKEN=$(grep -o 'gho_[^@]*' ~/.git-credentials 2>/dev/null | head -1)
+WGET_AUTH=""
+[ -n "$GH_TOKEN" ] && WGET_AUTH="--header=Authorization: token $GH_TOKEN"
+
 fetch_skill_files() {
   echo -e "${YELLOW}Fetching skill files from GitHub...${NC}"
-  mkdir -p "$SKILL_DIR/scripts"
-  mkdir -p "$SKILL_DIR/references"
+  mkdir -p "$SKILL_DIR/scripts" "$SKILL_DIR/references"
 
   for FILE in "SKILL.md" "_meta.json"; do
-    if ! wget -q -O "$SKILL_DIR/$FILE" "$REPO_RAW/$FILE"; then
+    if ! wget -q $WGET_AUTH -O "$SKILL_DIR/$FILE" "$REPO_RAW/$FILE"; then
       echo -e "${RED}Failed to download $FILE. Check your internet connection.${NC}"
       exit 1
     fi
     echo -e "${GREEN}  $FILE${NC}"
   done
 
-  if ! wget -q -O "$SKILL_DIR/scripts/news_api.py" "$REPO_RAW/scripts/news_api.py"; then
+  if ! wget -q $WGET_AUTH -O "$SKILL_DIR/scripts/news_api.py" "$REPO_RAW/scripts/news_api.py"; then
     echo -e "${RED}Failed to download scripts/news_api.py. Check your internet connection.${NC}"
     exit 1
   fi
@@ -128,7 +131,7 @@ fetch_skill_files() {
   echo -e "${GREEN}  scripts/news_api.py${NC}"
 
   for REF in "install.md" "usage.md" "quota.md"; do
-    if ! wget -q -O "$SKILL_DIR/references/$REF" "$REPO_RAW/references/$REF"; then
+    if ! wget -q $WGET_AUTH -O "$SKILL_DIR/references/$REF" "$REPO_RAW/references/$REF"; then
       echo -e "${YELLOW}  Warning: could not download references/$REF (non-fatal)${NC}"
     else
       echo -e "${GREEN}  references/$REF${NC}"
